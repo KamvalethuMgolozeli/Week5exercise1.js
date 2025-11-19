@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Magical Spell Generator</title>
+    <style>
+        #spellArea {
+            width: 300px;
+            height: 150px;
+            border: 2px solid black;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Welcome to the Magical Spell Generator!</h1>
+
+    
+    <div id="spellArea">Your spell will appear here...</div>
+
+    
+    <button id="generateButton">Generate Spell</button>
+    <button id="resetButton">Reset</button>
+
+
+    <ul id="ingredientsList">
+        <li>Dragon Scale</li>
+        <li>Phoenix Feather</li>
+        <li>Unicorn Horn</li>
+    </ul>
+
+    <script>
+        const spellArea = document.getElementById("spellArea");
+        const generateButton = document.getElementById("generateButton");
+        const resetButton = document.getElementById("resetButton");
+        const ingredientsList = document.querySelectorAll("#ingredientsList li");
+
+        generateButton.addEventListener("click", () => {
+            
+            let count = 3;
+            spellArea.textContent = count;
+
+            const countdown = setInterval(() => {
+                count--;
+                spellArea.textContent = count;
+
+                if (count === 0) {
+                    clearInterval(countdown);
+
+    
+                    const randomIndex = Math.floor(Math.random() * ingredientsList.length);
+                    const spell = ingredientsList[randomIndex].textContent;
+
+    
+                    spellArea.textContent = spell;
+
+
+                    spellArea.style.backgroundColor = getRandomColor();
+                }
+            }, 1000);
+        });
+
+    
+        resetButton.addEventListener("click", () => {
+            spellArea.textContent = "Your spell will appear here...";
+            spellArea.style.backgroundColor = "white";
+        });
+
+
+        function getRandomColor() {
+            return "rgb(" +
+                Math.floor(Math.random() * 256) + "," +
+                Math.floor(Math.random() * 256) + "," +
+                Math.floor(Math.random() * 256) + ")";
+        }
+    </script>
+
+</body>
+</html>
